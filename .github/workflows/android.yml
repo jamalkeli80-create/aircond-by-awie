@@ -36,6 +36,10 @@ jobs:
           mkdir extracted
           unzip -o Service_Repair_Aircond_by_Awie_Android_Project_v1_2.zip -d extracted
 
+      - name: Fix invalid Canvas typeface call
+        run: |
+         find extracted -name MainActivity.java -exec sed -i '/c\.setTypeface(Typeface\.DEFAULT);/d' {} +
+
       - name: Build APK
         run: |
 
