@@ -31,15 +31,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract V1.5 project
+      - name: Extract V1.5.3 Colour Update
         run: |
           set -e
           mkdir -p extracted
 
-          ZIP_FILE="./Aircond_by_Awie_V1_5_Premium_Dashboard_Source.zip"
+          ZIP_FILE="./Aircond_by_Awie_V1_5_3_Custom_Icons_Colour_Update.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
-            echo "ERROR: Fail ZIP V1.5 tidak dijumpai!"
+            echo "ERROR: ZIP V1.5.3 Colour Update tidak dijumpai!"
             exit 1
           fi
 
@@ -88,11 +88,11 @@ jobs:
           fi
 
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp "$APK_PATH" "$GITHUB_WORKSPACE/output/Aircond-by-Awie-V1.5.apk"
+          cp "$APK_PATH" "$GITHUB_WORKSPACE/output/Aircond-by-Awie-V1.5.3.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aircond-by-Awie-V1.5-APK
-          path: output/Aircond-by-Awie-V1.5.apk
+          name: Aircond-by-Awie-V1.5.3-APK
+          path: output/Aircond-by-Awie-V1.5.3.apk
           retention-days: 14
