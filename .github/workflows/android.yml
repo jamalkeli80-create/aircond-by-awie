@@ -34,7 +34,7 @@ jobs:
       - name: Extract app project
         run: |
           mkdir extracted
-          unzip -o Service_Repair_Aircond_by_Awie_Android_Project_v1_2.zip -d extracted
+          unzip -o Service_Repair_Aircond_by_Awie_Android_Project_v1_3.zip -d extracted
 
       - name: Fix invalid Canvas typeface call
         run: |
