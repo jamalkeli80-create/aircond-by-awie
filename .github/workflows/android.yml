@@ -1,0 +1,42 @@
+
+name: Build Aircond by Awie APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract app project
+        run: |
+          mkdir extracted
+          unzip -o Service_Repair_Aircond_by_Awie_Android_Project_v1_2.zip -d extracted
+          cp -r extracted/. .
+
+
+
+      - name: Build APK
+        run: |
+          gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aircond-by-Awie-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
