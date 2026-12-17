@@ -31,29 +31,34 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract app project
+      - name: Extract V1.5 project
         run: |
           set -e
           mkdir -p extracted
-          ZIP_FILE="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
 
-          if [ -z "$ZIP_FILE" ]; then
-            echo "Fail ZIP tidak dijumpai!"
+          ZIP_FILE="./Aircond_by_Awie_V1_5_Premium_Dashboard_Source.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: Fail ZIP V1.5 tidak dijumpai!"
             exit 1
           fi
 
-          echo "Menggunakan fail: $ZIP_FILE"
+          echo "Menggunakan projek: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d extracted
 
       - name: Fix invalid Canvas typeface call
         run: |
-          find extracted -name MainActivity.java -exec sed -i '/c\.setTypeface(Typeface\.DEFAULT);/d' {} +
+          find extracted -name MainActivity.java \
+            -exec sed -i '/c\.setTypeface(Typeface\.DEFAULT);/d' {} +
 
       - name: Build APK
         run: |
           set -e
 
-          PROJECT_DIR="$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs -r dirname)"
+          PROJECT_DIR="$(find extracted -type f \( \
+            -name settings.gradle -o \
+            -name settings.gradle.kts \
+          \) -print -quit | xargs -r dirname)"
 
           if [ -z "$PROJECT_DIR" ]; then
             PROJECT_DIR="$(find extracted -type f -name gradlew -print -quit | xargs -r dirname)"
@@ -73,18 +78,21 @@ jobs:
             gradle -p "$PROJECT_DIR" assembleDebug
           fi
 
-          APK_PATH="$(find "$PROJECT_DIR" -type f -path '*/build/outputs/apk/debug/*.apk' -print -quit)"
+          APK_PATH="$(find "$PROJECT_DIR" -type f \
+            -path '*/build/outputs/apk/debug/*.apk' \
+            -print -quit)"
 
           if [ -z "$APK_PATH" ]; then
-            echo "APK tidak dijumpai!"
+            echo "ERROR: APK tidak dijumpai!"
             exit 1
           fi
 
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp "$APK_PATH" "$GITHUB_WORKSPACE/output/app-debug.apk"
+          cp "$APK_PATH" "$GITHUB_WORKSPACE/output/Aircond-by-Awie-V1.5.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aircond-by-Awie-APK
-          path: output/app-debug.apk
+          name: Aircond-by-Awie-V1.5-APK
+          path: output/Aircond-by-Awie-V1.5.apk
+          retention-days: 14
